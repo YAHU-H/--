@@ -20,11 +20,17 @@ public:
 	//获取人数
 	int get_empnum();
 	//初始化数组
+	//修改职工
+	void Mod_Emp();
 	void intt_emp();
 	bool m_FileIsEmpty;
 	//纪录职工人数
 	int m_Empnum;
 	//职工数组的指针
 	Worker** m_EmpArray;
+	//查找职工
+	void find();
+	//排序
+	void sort_emp();
     ~WorkerManager();
 };

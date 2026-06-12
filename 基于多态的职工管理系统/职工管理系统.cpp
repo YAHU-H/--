@@ -35,12 +35,16 @@ int main()
 			wm.Del_Emp();
 			break;
 		case 4:
+			wm.Mod_Emp();
 			break;
 		case 5:
+			wm.find();
 			break;
 		case 6:
+			wm.sort_emp();
 			break;
 		case 7:
+			wm.cleamfell();
 			break;
 			default:
 				system("cls");

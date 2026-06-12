@@ -11,9 +11,9 @@ public:
 	
 	
 	
-	int m_Id;
-	string m_Name;
-	int m_DeptId;
+	int m_Id=0;
+	string m_Name="";
+	int m_DeptId=0;
 
 
 

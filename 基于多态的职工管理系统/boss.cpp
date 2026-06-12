@@ -17,5 +17,5 @@ Boss::Boss(int id, int did, string name)
 	this->m_DeptId = did;
 	this->m_Id = id;
 	this->m_Name = name;
-}
+} 
 void Boss::as() { cout << "hello"; }

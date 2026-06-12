@@ -73,13 +73,24 @@ void WorkerManager::exitSystem()
 	{
 		delete this->m_EmpArray[i];
 	}
-	delete this->m_EmpArray;
+    delete[] this->m_EmpArray;
+
 	cout << "欢迎下次使用" << endl;
 	system("pause");
 	exit(0);//退出系统
 }
 WorkerManager::~WorkerManager()
 { 
+    if (this->m_EmpArray != NULL)
+    {
+        for (int i = 0; i < this->m_Empnum; i++)
+        {
+            delete this->m_EmpArray[i];
+            this->m_EmpArray[i] = NULL;
+        }
+        delete[] this->m_EmpArray;
+        this->m_EmpArray = NULL;
+    }
 }
 void WorkerManager::addworker()
 {
@@ -102,7 +113,28 @@ void WorkerManager::addworker()
 		{
 			int dselect; int id; string name;
 			cout << "请输入要添加第" << i + 1 << "个职工的编号：" << endl;
-			cin >> id;
+			while(true)
+			{
+				bool d = true;
+				cin >> id;
+				if (this->m_Empnum != 0)
+				{
+					for (int j = 0; j < this->m_Empnum; j++)
+					{
+						if (id == this->m_EmpArray[j]->m_Id)
+						{
+							cout << "有这编号" << endl;
+							cout << "请重新输入" << endl;
+							d = false;
+							break;
+						}
+					}
+				}
+				if (d)
+				{
+					break;
+				}
+			}
 			cout << "请输入要添加第" << i + 1 << "个职工的姓名：" << endl;
 			cin >> name;
 
@@ -226,32 +258,45 @@ void WorkerManager::intt_emp()
 void WorkerManager::Del_Emp()
 {
 	system("cls");
-	int id=0;
-	cout << "请输入要删除人员的id" << endl;
-	cin >> id;
-	if (this->isExist(id))
+	if (this->m_FileIsEmpty)
 	{
-		for (int i = this->isExist(id); i < this->m_Empnum-1; i++)
-		{
-			
-			this->m_EmpArray[i]->m_Id = this->m_EmpArray[i + 1]->m_Id;
-			this->m_EmpArray[i]->m_DeptId = this->m_EmpArray[i + 1]->m_DeptId;
-			this->m_EmpArray[i]->m_Name = this->m_EmpArray[i + 1]->m_Name;
-		}
-		this->m_Empnum--;
-		cout << "删除成功" << endl;
-		cout << "点击任意键返回" << endl;
-		this->save();
-		system("pause");
-	}
-	else
-	{
-		cout << "删除失败" << endl;
-		cout << "点击任意键返回" << endl;
+		cout << "文件不存在" << endl;
 		system("pause");
 		system("cls");
 	}
-	
+	else
+	{
+		int id = 0;
+		cout << "请输入要删除人员的id" << endl;
+		cin >> id;
+		int idx = this->isExist(id);
+		if (idx != -1)
+		{
+			// 释放被删除的对象
+			delete this->m_EmpArray[idx];
+			// 向前移动指针，保持多态对象
+			for (int i = idx; i < this->m_Empnum - 1; i++)
+			{
+				this->m_EmpArray[i] = this->m_EmpArray[i + 1];
+			}
+			// 将最后一个位置置空
+			this->m_EmpArray[this->m_Empnum - 1] = NULL;
+			this->m_Empnum--;
+			cout << "删除成功" << endl;
+			cout << "点击任意键返回" << endl;
+			this->save();
+			system("pause");
+			system("cls");
+		}
+		else
+		{
+			cout << "删除失败：未找到该员工" << endl;
+			cout << "点击任意键返回" << endl;
+			system("pause");
+			system("cls");
+		}
+
+	}
 }
 int WorkerManager::isExist(int id)
 {
@@ -265,4 +310,213 @@ int WorkerManager::isExist(int id)
 		}
 	}
 	return  index;
+}
+void WorkerManager::Mod_Emp()
+
+{
+	if (this->m_FileIsEmpty)
+	{
+		cout << "文件不存在" << endl;
+
+	}
+	else
+	{
+		cout << "输入要修改员工的编号" << endl;
+		int id=0;
+		cin >> id;
+		int ret = this->isExist(id);
+		if (ret != -1)
+		{
+			delete this->m_EmpArray[ret];
+			int newid;
+			string newname;
+			int newdid;
+			cout << "查找到：" << id << "号职工，前请输入新职工号" << endl;
+			cin >> newid;
+			cout << "输入新名字" << endl;
+			cin >> newname;
+			cout << "请输入新的岗位" << endl;
+			cout << "1.老板" << endl;
+			cout << "2.经理" << endl;
+			cout << "3.员工" << endl;
+			cin >> newdid;
+			Worker* p = NULL;
+			switch (newdid)
+			{
+			case 1:
+				p = new Boss(newid, newdid, newname);
+				break;
+			case 2:
+				p = new Manager(newid, newdid, newname);
+				break;
+			case 3:
+				p = new Employe(newid, newdid, newname);
+				break;
+			}
+			this->m_EmpArray[ret] = p;
+			cout << "修改成功" << endl;
+			this->save();
+		}
+		else
+			cout << "查无此人" << endl;
+	}
+	system("pause");
+	system("cls");
+}
+void WorkerManager::find()
+{
+	if (this->m_FileIsEmpty)
+	{
+		cout << "文件不存在" << endl;
+		system("pause");
+		system("cls");
+	}
+	else
+	{
+		cout << "请输入查找的方法" << endl;
+		int select = -1;
+		cout << "1.按照编号" << endl;
+		cout << "2.按照姓名" << endl;
+		cin >> select;
+		
+		if (select == 1)
+		{
+			int id;
+			cout << "请输入编号" << endl;
+			cin >> id;
+			int ret = isExist(id);
+				if (ret != -1)
+				{
+					cout << "查找成功" << endl;
+					this->m_EmpArray[ret]->showInfo();
+				}
+				else
+				{
+					cout << "查找失败" << endl;
+				}
+				system("pause");
+				system("cls");
+		}
+		else if (select == 2)
+		{
+			string name;
+			cout << "请输入姓名" << endl;
+			bool flag = false;
+			for (int i = 0; i < this->m_Empnum; i++)
+			{
+				if (name == this->m_EmpArray[i]->m_Name)
+				{
+					cout << "查找成功" << endl;
+					this->m_EmpArray[i]->showInfo();
+					flag = true;
+				}
+			}
+			if (!flag)
+			{
+				cout << "查找失败"<<endl;
+			}
+			system("pause");
+			system("cls");
+		}
+		else {
+			cout << "输入选项有误会" << endl;
+			system("pause");
+			system("cls");
+		}
+	}
+	system("pause");
+	system("cls");
+}
+void WorkerManager::sort_emp()
+{
+	if (this->m_FileIsEmpty)
+	{
+		cout << "文件不存在" << endl;
+		system("pause");
+		system("cls");
+	}
+	else
+	{
+		cout << "请选择排序方式" << endl;
+		cout << "1.按照职工编号升序排" << endl;
+		cout << "1.按照职工编号降序排" << endl;
+		int select = 0;
+		cin >> select;
+		for (int i = 0; i < m_Empnum; i++)
+		{
+			int minormax = i;
+			for(int j=i+1;j<this->m_Empnum;j++)
+			{
+				if (select == 1)
+				{
+					if (this->m_EmpArray[minormax]->m_Id > this->m_EmpArray[j]->m_Id)
+						minormax = j;
+					
+				}
+				else
+				{
+					if (this->m_EmpArray[minormax]->m_Id < this->m_EmpArray[j]->m_Id)
+						minormax = j;
+				}
+			}
+			if (i != minormax)
+			{
+				Worker* temp = this->m_EmpArray[i];
+				this->m_EmpArray[i] = this->m_EmpArray[minormax];
+				this->m_EmpArray[minormax] = temp;
+			}
+		}
+		cout << "排序成功" << endl;
+		this->save();
+		this->showworker();
+		
+	}
+}
+void WorkerManager::cleamfell()
+{
+	if (this->m_FileIsEmpty)
+	{
+		cout << "文件不存在" << endl;
+		system("pause");
+		system("cls");
+	}
+
+
+
+else
+	
+	
+	{
+		cout << "是否清空" << endl;
+		cout << "1.确定  2.返回" << endl;
+		int select = 0;
+		cin >> select;
+		if (select == 1)
+		{
+			ofstream ofs(FILENAME, ios::trunc);
+			ofs.close();
+			if (this->m_EmpArray != NULL)
+			{
+				for (int i = 0; i < this->m_Empnum; i++)
+				{
+					delete this->m_EmpArray[i];
+					this->m_EmpArray[i] = NULL;
+
+				}
+				delete[] this->m_EmpArray;
+				this->m_EmpArray = NULL;
+				this->m_Empnum = 0;
+				this->m_FileIsEmpty = true;
+
+			}
+			cout << "清空成功" << endl;
+
+		}
+
+
+		system("pause");
+		system("cls");
+	}
+
+
 }
