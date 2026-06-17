@@ -1,4 +1,4 @@
-#pragma once//防止头文件重复包含
+﻿#pragma once//防止头文件重复包含
 #include<iostream>
 #include"worker.h"
 #include<fstream>

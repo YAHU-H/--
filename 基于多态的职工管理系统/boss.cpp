@@ -1,4 +1,4 @@
-#include<iostream>
+﻿#include<iostream>
 #include"worker.h"
 #include"boss.h"
 using namespace std;
