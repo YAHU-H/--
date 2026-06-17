@@ -2,18 +2,30 @@
 #include"worker.h"
 #include"manager.h"
 using namespace std;
- void Manager::showInfo()//ÏÔÊ¾¸öÈËĞÅÏ¢
+
+Manager::Manager(int id, int did, string name, int baseSalary, int bonus)
 {
-	 cout << "Ö°¹¤±àºÅ£º" << this->m_Id << "\tÖ°¹¤ĞÕÃû" << this->m_Name << "\t¸ÚÎ»:" << this->getDeptName()
-		 << "\t¸ÚÎ»Ö°Ôğ£º¸øÏÂÊôÅÉ·¢ÈÎÎñ" << endl;
+	this->m_Id = id;
+	this->m_Name = name;
+	this->m_DeptId = did;
+	this->m_SalaryBase = baseSalary;
+	this->m_SalaryExtra1 = bonus;
 }
- string Manager::getDeptName()
- {
-	 return "¾­Àí";
+
+void Manager::showInfo()
+{
+	cout << "èŒå·¥ç¼–å·ï¼š" << this->m_Id << "\tèŒå·¥å§“åï¼š" << this->m_Name
+		<< "\tå²—ä½ï¼š" << this->getDeptName()
+		<< "\tå²—ä½èŒè´£ï¼šç»™ä¸‹å±æ´¾å‘ä»»åŠ¡"
+		<< "\tå·¥èµ„ï¼š" << this->calculateSalary() << "å…ƒ" << endl;
 }
- Manager::Manager(int id, int did,string name)
- {
-	 this->m_DeptId = did;
-	 this->m_Id = id;
-	 this->m_Name = name;
+
+string Manager::getDeptName()
+{
+	return "ç»ç†";
+}
+
+double Manager::calculateSalary()
+{
+	return m_SalaryBase + m_SalaryExtra1;
 }

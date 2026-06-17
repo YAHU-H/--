@@ -1,4 +1,4 @@
-#pragma once//·ÀÖ¹Í·ÎÄ¼şÖØ¸´°üº¬
+#pragma once//é˜²æ­¢å¤´æ–‡ä»¶é‡å¤åŒ…å«
 #include<iostream>
 #include"worker.h"
 #include<fstream>
@@ -13,24 +13,26 @@ public:
 	void exitSystem();
 	void addworker();
 	void showworker();
-	void save();//±£´æ
+	void save();//ä¿å­˜
 	int isExist(int id);
 	void Del_Emp();
 	void cleamfell();
-	//»ñÈ¡ÈËÊı
+	//è·å–äººæ•°
 	int get_empnum();
-	//³õÊ¼»¯Êı×é
-	//ĞŞ¸ÄÖ°¹¤
+	//åˆå§‹åŒ–æ•°ç»„
+	//ä¿®æ”¹èŒå·¥
 	void Mod_Emp();
 	void intt_emp();
 	bool m_FileIsEmpty;
-	//¼ÍÂ¼Ö°¹¤ÈËÊı
+	//çºªå½•èŒå·¥äººæ•°
 	int m_Empnum;
-	//Ö°¹¤Êı×éµÄÖ¸Õë
+	//èŒå·¥æ•°ç»„çš„æŒ‡é’ˆ
 	Worker** m_EmpArray;
-	//²éÕÒÖ°¹¤
+	//æŸ¥æ‰¾èŒå·¥
 	void find();
-	//ÅÅĞò
+	//æ’åº
 	void sort_emp();
+	//éƒ¨é—¨ç»Ÿè®¡ä¸ç­›é€‰
+	void showByDept();
     ~WorkerManager();
 };

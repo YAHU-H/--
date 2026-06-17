@@ -5,10 +5,8 @@ using namespace std;
 class Boss :public Worker
 {
 public:
-	virtual void showInfo();//显示个人信息
+	Boss(int id, int did, string name, int fixedSalary);
+	virtual void showInfo();
 	virtual string getDeptName();
-	Boss(int id, int did, string name);
-	void as();
-
-
+	virtual double calculateSalary();
 };

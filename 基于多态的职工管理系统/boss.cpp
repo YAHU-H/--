@@ -2,20 +2,29 @@
 #include"worker.h"
 #include"boss.h"
 using namespace std;
-void Boss::showInfo()//œ‘ æ∏ˆ»À–≈œ¢
-{
-	cout << "÷∞π§±‡∫≈£∫" << this->m_Id << "\t÷∞π§–’√˚" << this->m_Name << "\t∏⁄Œª:" << this->getDeptName()
-		<< "\t∏⁄Œª÷∞‘£∫π‹¿Ìπ´ÀæÀ˘”– ¬ŒÔ" << endl;
-}
-string Boss::getDeptName()
-{
-	return "¿œ∞Â";
-}
 
-Boss::Boss(int id, int did, string name)
+Boss::Boss(int id, int did, string name, int fixedSalary)
 {
-	this->m_DeptId = did;
 	this->m_Id = id;
 	this->m_Name = name;
-} 
-void Boss::as() { cout << "hello"; }
+	this->m_DeptId = did;
+	this->m_SalaryBase = fixedSalary;
+}
+
+void Boss::showInfo()
+{
+	cout << "ËÅåÂ∑•ÁºñÂè∑Ôºö" << this->m_Id << "\tËÅåÂ∑•ÂßìÂêçÔºö" << this->m_Name
+		<< "\tÂ≤ó‰ΩçÔºö" << this->getDeptName()
+		<< "\tÂ≤ó‰ΩçËÅåË¥£ÔºöÁÆ°ÁêÜÂÖ¨Âè∏ÊâÄÊúâ‰∫ãÁâ©"
+		<< "\tÂ∑•ËµÑÔºö" << this->calculateSalary() << "ÂÖÉ" << endl;
+}
+
+string Boss::getDeptName()
+{
+	return "ËÄÅÊùø";
+}
+
+double Boss::calculateSalary()
+{
+	return m_SalaryBase;
+}

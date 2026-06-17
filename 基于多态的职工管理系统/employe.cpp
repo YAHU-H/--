@@ -3,21 +3,30 @@
 #include"employe.h"
 using namespace std;
 
-Employe::Employe(int id,int did,string name)
+Employe::Employe(int id, int did, string name, int baseSalary, int hourlyWage, int workHours)
 {
 	this->m_Id = id;
 	this->m_Name = name;
 	this->m_DeptId = did;
-	
+	this->m_SalaryBase = baseSalary;
+	this->m_SalaryExtra1 = hourlyWage;
+	this->m_SalaryExtra2 = workHours;
 }
-	 void Employe::showInfo()
-	{
-		 cout << "Ö°¹¤±àºÅ£º" << this->m_Id << "\tÖ°¹¤ÐÕÃû" << this->m_Name << "\t¸ÚÎ»" << this->getDeptName()
-			 << "\t¸ÚÎ»Ö°Ôð£ºÍê³É¾­Àí¸øµÄÈÎÎñ" << endl;
-	}
 
-	 string Employe::getDeptName()
-	{
-		 return this->m_Name;
-	}
+void Employe::showInfo()
+{
+	cout << "èŒå·¥ç¼–å·ï¼š" << this->m_Id << "\tèŒå·¥å§“åï¼š" << this->m_Name
+		<< "\tå²—ä½ï¼š" << this->getDeptName()
+		<< "\tå²—ä½èŒè´£ï¼šå®Œæˆç»ç†ç»™çš„ä»»åŠ¡"
+		<< "\tå·¥èµ„ï¼š" << this->calculateSalary() << "å…ƒ" << endl;
+}
 
+string Employe::getDeptName()
+{
+	return "å‘˜å·¥";
+}
+
+double Employe::calculateSalary()
+{
+	return m_SalaryBase + m_SalaryExtra1 * m_SalaryExtra2;
+}

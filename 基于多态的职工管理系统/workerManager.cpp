@@ -11,7 +11,7 @@ WorkerManager::WorkerManager()
 	ifs.open(FILENAME, ios::in);
 	if (!ifs.is_open())
 	{
-		//cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		//cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 		this->m_Empnum = 0;
 		this->m_EmpArray = NULL;
 		this->m_FileIsEmpty = true;
@@ -22,8 +22,8 @@ WorkerManager::WorkerManager()
 	ifs >> ch;
 	if (ifs.eof())
 	{
-		//Œƒº˛Œ™ø’
-		//cout << "Œƒº˛√ª”–º«¬º" << endl;
+		//Êñá‰ª∂‰∏∫Á©∫
+		//cout << "Êñá‰ª∂Ê≤°ÊúâËÆ∞ÂΩï" << endl;
 		this->m_Empnum = 0;
 		this->m_EmpArray = NULL;
 		this->m_FileIsEmpty = true;
@@ -34,7 +34,7 @@ WorkerManager::WorkerManager()
 	
 	
 	int num = this->get_empnum();
-	//cout << "÷∞π§»À ˝Œ™:" << num << endl;
+	//cout << "ËÅåÂ∑•‰∫∫Êï∞‰∏∫:" << num << endl;
 	this->m_Empnum = num;
 	this->m_EmpArray = NULL;
 
@@ -42,8 +42,8 @@ WorkerManager::WorkerManager()
 	this->intt_emp();
 	
 
-
 	
+
 	
 	
 	
@@ -54,15 +54,16 @@ WorkerManager::WorkerManager()
 void WorkerManager::Show_Menu()
 {
 	cout << "*************************************************************************" << endl;
-	cout << "**********************ª∂”≠ π”√÷∞π§π‹¿ÌœµÕ≥*******************************" << endl;
-	cout << "**********************  0.ÕÀ≥ˆπ‹¿ÌœµÕ≥  *********************************" << endl;
-	cout << "**********************  1.‘ˆº”÷∞π§–≈œ¢  *********************************" << endl;
-	cout << "**********************  2.œ‘ æ÷∞π§–≈œ¢  *********************************" << endl;
-	cout << "**********************  3.…æ≥˝÷∞π§–≈œ¢  *********************************" << endl;
-	cout << "**********************  4.–ﬁ∏ƒ÷∞π§–≈œ¢  *********************************" << endl;
-	cout << "**********************  5.≤È’“÷∞π§–≈œ¢  *********************************" << endl;
-	cout << "**********************  6.∞¥’’≈∆∫≈≈≈–Ú  *********************************" << endl;
-	cout << "**********************  7.«Âø’À˘”–Œƒµµ  *********************************" << endl;
+	cout << "**********************Ê¨¢Ëøé‰ΩøÁî®ËÅåÂ∑•ÁÆ°ÁêÜÁ≥ªÁªü*******************************" << endl;
+	cout << "**********************  0.ÈÄÄÂá∫ÁÆ°ÁêÜÁ≥ªÁªü  *********************************" << endl;
+	cout << "**********************  1.Â¢ûÂä†ËÅåÂ∑•‰ø°ÊÅØ  *********************************" << endl;
+	cout << "**********************  2.ÊòæÁ§∫ËÅåÂ∑•‰ø°ÊÅØ  *********************************" << endl;
+	cout << "**********************  3.Âà†Èô§ËÅåÂ∑•‰ø°ÊÅØ  *********************************" << endl;
+	cout << "**********************  4.‰øÆÊîπËÅåÂ∑•‰ø°ÊÅØ  *********************************" << endl;
+	cout << "**********************  5.Êü•ÊâæËÅåÂ∑•‰ø°ÊÅØ  *********************************" << endl;
+	cout << "**********************  6.ÊåâÁÖßÁâåÂè∑ÊéíÂ∫è  *********************************" << endl;
+	cout << "**********************  7.Ê∏ÖÁ©∫ÊâÄÊúâÊñáÊ°£  *********************************" << endl;
+	cout << "**********************  8.ÈÉ®Èó®ÁªüËÆ°Á≠õÈÄâ  *********************************" << endl;
 	cout << "*************************************************************************" << endl;
 	cout << "*************************************************************************" << endl;
 }
@@ -75,9 +76,9 @@ void WorkerManager::exitSystem()
 	}
     delete[] this->m_EmpArray;
 
-	cout << "ª∂”≠œ¬¥Œ π”√" << endl;
+	cout << "Ê¨¢Ëøé‰∏ãÊ¨°‰ΩøÁî®" << endl;
 	system("pause");
-	exit(0);//ÕÀ≥ˆœµÕ≥
+	exit(0);//ÈÄÄÂá∫Á≥ªÁªü
 }
 WorkerManager::~WorkerManager()
 { 
@@ -94,7 +95,7 @@ WorkerManager::~WorkerManager()
 }
 void WorkerManager::addworker()
 {
-	cout << "«Î ‰»Î“™ÃÌº”µƒ÷∞π§ ˝¡ø£∫" << endl;
+	cout << "ËØ∑ËæìÂÖ•Ë¶ÅÊ∑ªÂä†ÁöÑËÅåÂ∑•Êï∞ÈáèÔºö" << endl;
 	int addnum;
 	cin >> addnum;
 	if (addnum > 0)
@@ -112,7 +113,7 @@ void WorkerManager::addworker()
 		for (int i = 0; i < addnum; i++)
 		{
 			int dselect; int id; string name;
-			cout << "«Î ‰»Î“™ÃÌº”µ⁄" << i + 1 << "∏ˆ÷∞π§µƒ±‡∫≈£∫" << endl;
+			cout << "ËØ∑ËæìÂÖ•Ë¶ÅÊ∑ªÂä†Á¨¨" << i + 1 << "‰∏™ËÅåÂ∑•ÁöÑÁºñÂè∑Ôºö" << endl;
 			while(true)
 			{
 				bool d = true;
@@ -123,8 +124,8 @@ void WorkerManager::addworker()
 					{
 						if (id == this->m_EmpArray[j]->m_Id)
 						{
-							cout << "”–’‚±‡∫≈" << endl;
-							cout << "«Î÷ÿ–¬ ‰»Î" << endl;
+							cout << "ÊúâËøôÁºñÂè∑" << endl;
+							cout << "ËØ∑ÈáçÊñ∞ËæìÂÖ•" << endl;
 							d = false;
 							break;
 						}
@@ -135,25 +136,38 @@ void WorkerManager::addworker()
 					break;
 				}
 			}
-			cout << "«Î ‰»Î“™ÃÌº”µ⁄" << i + 1 << "∏ˆ÷∞π§µƒ–’√˚£∫" << endl;
+			cout << "ËØ∑ËæìÂÖ•Ë¶ÅÊ∑ªÂä†Á¨¨" << i + 1 << "‰∏™ËÅåÂ∑•ÁöÑÂßìÂêçÔºö" << endl;
 			cin >> name;
 
-			cout << "«Î ‰»Î“™ÃÌº”÷∞π§µƒ∏⁄Œª" << endl;
-			cout << "1.¿œ∞Â" << endl;
-			cout << "2.æ≠¿Ì" << endl;
-			cout << "3.‘±π§" << endl;
+			cout << "ËØ∑ËæìÂÖ•Ë¶ÅÊ∑ªÂä†ËÅåÂ∑•ÁöÑÂ≤ó‰Ωç" << endl;
+			cout << "1.ËÄÅÊùø" << endl;
+			cout << "2.ÁªèÁêÜ" << endl;
+			cout << "3.ÂëòÂ∑•" << endl;
 			cin >> dselect;
 			Worker* worker = NULL;
+			int baseSalary = 0, extra1 = 0, extra2 = 0;
 			switch (dselect)
 			{
 			case 1:
-				worker = new Boss(id,1,name);
+				cout << "ËØ∑ËæìÂÖ•ËÄÅÊùøÂõ∫ÂÆöÂ∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				worker = new Boss(id, 1, name, baseSalary);
 				break;
 			case 2:
-				worker = new Manager(id, 2, name);
+				cout << "ËØ∑ËæìÂÖ•ÁªèÁêÜÂü∫Êú¨Â∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				cout << "ËØ∑ËæìÂÖ•ÁªèÁêÜÁª©ÊïàÂ•ñÈáëÔºö" << endl;
+				cin >> extra1;
+				worker = new Manager(id, 2, name, baseSalary, extra1);
 				break;
 			case 3:
-				worker = new Employe(id, 3, name);
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Âü∫Êú¨Â∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Êó∂Ëñ™Ôºö" << endl;
+				cin >> extra1;
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Êú¨ÊúàÂ∑•Êó∂Ôºö" << endl;
+				cin >> extra2;
+				worker = new Employe(id, 3, name, baseSalary, extra1, extra2);
 				break;
 			default:
 				break;
@@ -167,11 +181,11 @@ void WorkerManager::addworker()
 		this->m_FileIsEmpty = false;
 		system("cls");
 		save();
-		cout << "≥…π¶ÃÌº”" << endl;
+		cout << "ÊàêÂäüÊ∑ªÂä†" << endl;
 	}
 	else
 	{
-		cout << " ‰»Î”–ŒÛ" << endl;
+		cout << "ËæìÂÖ•ÊúâËØØ" << endl;
 	}
 	system("pause");
 	system("cls");
@@ -182,22 +196,22 @@ void WorkerManager::showworker()
 	system("cls");
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛Œ™ø’" << endl;
+		cout << "Êñá‰ª∂‰∏∫Á©∫" << endl;
      }
     else if (this->m_Empnum == 0)
 	{
-		cout << "ªπ√ªº«¬º»À ˝" << endl;
+		cout << "ËøòÊ≤°ËÆ∞ÂΩï‰∫∫Êï∞" << endl;
 	}
 	else
+
+
 	{
-
-
 		for (int i = 0; i < this->m_Empnum; i++)
 		{
 			this->m_EmpArray[i]->showInfo();
 		}
 	}
-		cout << "∞¥»Œ“‚º¸∑µªÿ" << endl;
+		cout << "Êåâ‰ªªÊÑèÈîÆËøîÂõû" << endl;
 	
 	system("pause");
 	system("cls");
@@ -210,7 +224,10 @@ void WorkerManager::save()
 	{
 		ofs << this->m_EmpArray[i]->m_Id << " "
 			<< this->m_EmpArray[i]->m_Name << " "
-			<< this->m_EmpArray[i]->m_DeptId << endl;
+			<< this->m_EmpArray[i]->m_DeptId << " "
+			<< this->m_EmpArray[i]->m_SalaryBase << " "
+			<< this->m_EmpArray[i]->m_SalaryExtra1 << " "
+			<< this->m_EmpArray[i]->m_SalaryExtra2 << endl;
 	}
 	ofs.close(); 
 }
@@ -218,12 +235,12 @@ int WorkerManager::get_empnum()
 {
 	ifstream ifs;
 	ifs.open(FILENAME, ios::in);
-	int num=0;
-	int id; int did; string name;
-	while(ifs >> id && ifs >> name && ifs >> did)
-	{
-		num++;
-	}
+    int num = 0;
+    int id; int did; string name; int s1, s2, s3;
+    while (ifs >> id && ifs >> name && ifs >> did && ifs >> s1 && ifs >> s2 && ifs >> s3)
+    {
+        num++;
+    }
 	ifs.close();
 	return num;
 }
@@ -232,26 +249,26 @@ void WorkerManager::intt_emp()
 	ifstream ifs;
 	ifs.open(FILENAME, ios::in);
 
-	int id; int did; string name;
+    int id; int did; string name; int s1, s2, s3;
 	int index = 0;
-	while (ifs >> id && ifs >> name && ifs >> did)
+	while (ifs >> id && ifs >> name && ifs >> did && ifs >> s1 && ifs >> s2 && ifs >> s3)
 
 	{
 		Worker* p = NULL;
 		if (did == 1)
 		{
-			p = new Employe(id, did, name);
+			p = new Boss(id, did, name, s1);
 		}
-		if (did == 2)
+		else if (did == 2)
 		{
-			p = new Manager(id, did, name);
+			p = new Manager(id, did, name, s1, s2);
 		}
-		if (did == 3)
+		else if (did == 3)
 		{
-			p = new Boss(id, did, name);
+			p = new Employe(id, did, name, s1, s2, s3);
 		}
 		this->m_EmpArray[index] = p;
-			index++;
+		index++;
 	}
 	ifs.close();
 }
@@ -260,38 +277,37 @@ void WorkerManager::Del_Emp()
 	system("cls");
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 		system("pause");
 		system("cls");
 	}
 	else
 	{
 		int id = 0;
-		cout << "«Î ‰»Î“™…æ≥˝»À‘±µƒid" << endl;
+		cout << "ËØ∑ËæìÂÖ•Ë¶ÅÂà†Èô§‰∫∫ÂëòÁöÑid" << endl;
 		cin >> id;
 		int idx = this->isExist(id);
 		if (idx != -1)
 		{
-			//  Õ∑≈±ª…æ≥˝µƒ∂‘œÛ
+			// ÈáäÊîæË¢´Âà†Èô§ÁöÑÂØπË±°
 			delete this->m_EmpArray[idx];
-			// œÚ«∞“∆∂Ø÷∏’Î£¨±£≥÷∂‡Ã¨∂‘œÛ
+			// ÂêëÂâçÁßªÂä®ÊåáÈíà
 			for (int i = idx; i < this->m_Empnum - 1; i++)
 			{
 				this->m_EmpArray[i] = this->m_EmpArray[i + 1];
 			}
-			// Ω´◊Ó∫Û“ª∏ˆŒª÷√÷√ø’
 			this->m_EmpArray[this->m_Empnum - 1] = NULL;
 			this->m_Empnum--;
-			cout << "…æ≥˝≥…π¶" << endl;
-			cout << "µ„ª˜»Œ“‚º¸∑µªÿ" << endl;
+			cout << "Âà†Èô§ÊàêÂäü" << endl;
+			cout << "ÁÇπÂáª‰ªªÊÑèÈîÆËøîÂõû" << endl;
 			this->save();
 			system("pause");
 			system("cls");
 		}
 		else
 		{
-			cout << "…æ≥˝ ß∞‹£∫Œ¥’“µΩ∏√‘±π§" << endl;
-			cout << "µ„ª˜»Œ“‚º¸∑µªÿ" << endl;
+			cout << "Âà†Èô§Â§±Ë¥•ÔºöÊú™ÊâæÂà∞ËØ•ÂëòÂ∑•" << endl;
+			cout << "ÁÇπÂáª‰ªªÊÑèÈîÆËøîÂõû" << endl;
 			system("pause");
 			system("cls");
 		}
@@ -316,12 +332,12 @@ void WorkerManager::Mod_Emp()
 {
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 
 	}
 	else
 	{
-		cout << " ‰»Î“™–ﬁ∏ƒ‘±π§µƒ±‡∫≈" << endl;
+		cout << "ËæìÂÖ•Ë¶Å‰øÆÊîπÂëòÂ∑•ÁöÑÁºñÂè∑" << endl;
 		int id=0;
 		cin >> id;
 		int ret = this->isExist(id);
@@ -331,34 +347,47 @@ void WorkerManager::Mod_Emp()
 			int newid;
 			string newname;
 			int newdid;
-			cout << "≤È’“µΩ£∫" << id << "∫≈÷∞π§£¨«∞«Î ‰»Î–¬÷∞π§∫≈" << endl;
+			cout << "Êü•ÊâæÂà∞Ôºö" << id << "Âè∑ËÅåÂ∑•ÔºåÂâçËØ∑ËæìÂÖ•Êñ∞ËÅåÂ∑•Âè∑" << endl;
 			cin >> newid;
-			cout << " ‰»Î–¬√˚◊÷" << endl;
+			cout << "ËæìÂÖ•Êñ∞ÂêçÂ≠ó" << endl;
 			cin >> newname;
-			cout << "«Î ‰»Î–¬µƒ∏⁄Œª" << endl;
-			cout << "1.¿œ∞Â" << endl;
-			cout << "2.æ≠¿Ì" << endl;
-			cout << "3.‘±π§" << endl;
+			cout << "ËØ∑ËæìÂÖ•Êñ∞ÁöÑÂ≤ó‰Ωç" << endl;
+			cout << "1.ËÄÅÊùø" << endl;
+			cout << "2.ÁªèÁêÜ" << endl;
+			cout << "3.ÂëòÂ∑•" << endl;
 			cin >> newdid;
 			Worker* p = NULL;
+			int baseSalary = 0, extra1 = 0, extra2 = 0;
 			switch (newdid)
 			{
 			case 1:
-				p = new Boss(newid, newdid, newname);
+				cout << "ËØ∑ËæìÂÖ•ËÄÅÊùøÂõ∫ÂÆöÂ∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				p = new Boss(newid, newdid, newname, baseSalary);
 				break;
 			case 2:
-				p = new Manager(newid, newdid, newname);
+				cout << "ËØ∑ËæìÂÖ•ÁªèÁêÜÂü∫Êú¨Â∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				cout << "ËØ∑ËæìÂÖ•ÁªèÁêÜÁª©ÊïàÂ•ñÈáëÔºö" << endl;
+				cin >> extra1;
+				p = new Manager(newid, newdid, newname, baseSalary, extra1);
 				break;
 			case 3:
-				p = new Employe(newid, newdid, newname);
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Âü∫Êú¨Â∑•ËµÑÔºö" << endl;
+				cin >> baseSalary;
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Êó∂Ëñ™Ôºö" << endl;
+				cin >> extra1;
+				cout << "ËØ∑ËæìÂÖ•ÂëòÂ∑•Êú¨ÊúàÂ∑•Êó∂Ôºö" << endl;
+				cin >> extra2;
+				p = new Employe(newid, newdid, newname, baseSalary, extra1, extra2);
 				break;
 			}
 			this->m_EmpArray[ret] = p;
-			cout << "–ﬁ∏ƒ≥…π¶" << endl;
+			cout << "‰øÆÊîπÊàêÂäü" << endl;
 			this->save();
 		}
 		else
-			cout << "≤ÈŒﬁ¥À»À" << endl;
+			cout << "Êü•Êó†Ê≠§‰∫∫" << endl;
 	}
 	system("pause");
 	system("cls");
@@ -367,32 +396,32 @@ void WorkerManager::find()
 {
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 		system("pause");
 		system("cls");
 	}
 	else
 	{
-		cout << "«Î ‰»Î≤È’“µƒ∑Ω∑®" << endl;
+		cout << "ËØ∑ËæìÂÖ•Êü•ÊâæÁöÑÊñπÊ≥ï" << endl;
 		int select = -1;
-		cout << "1.∞¥’’±‡∫≈" << endl;
-		cout << "2.∞¥’’–’√˚" << endl;
+		cout << "1.ÊåâÁÖßÁºñÂè∑" << endl;
+		cout << "2.ÊåâÁÖßÂßìÂêç" << endl;
 		cin >> select;
 		
 		if (select == 1)
 		{
 			int id;
-			cout << "«Î ‰»Î±‡∫≈" << endl;
+			cout << "ËØ∑ËæìÂÖ•ÁºñÂè∑" << endl;
 			cin >> id;
 			int ret = isExist(id);
 				if (ret != -1)
 				{
-					cout << "≤È’“≥…π¶" << endl;
+					cout << "Êü•ÊâæÊàêÂäü" << endl;
 					this->m_EmpArray[ret]->showInfo();
 				}
 				else
 				{
-					cout << "≤È’“ ß∞‹" << endl;
+					cout << "Êü•ÊâæÂ§±Ë¥•" << endl;
 				}
 				system("pause");
 				system("cls");
@@ -400,26 +429,27 @@ void WorkerManager::find()
 		else if (select == 2)
 		{
 			string name;
-			cout << "«Î ‰»Î–’√˚" << endl;
+			cout << "ËØ∑ËæìÂÖ•ÂßìÂêç" << endl;
+			cin >> name;
 			bool flag = false;
 			for (int i = 0; i < this->m_Empnum; i++)
 			{
 				if (name == this->m_EmpArray[i]->m_Name)
 				{
-					cout << "≤È’“≥…π¶" << endl;
+					cout << "Êü•ÊâæÊàêÂäü" << endl;
 					this->m_EmpArray[i]->showInfo();
 					flag = true;
 				}
 			}
 			if (!flag)
 			{
-				cout << "≤È’“ ß∞‹"<<endl;
+				cout << "Êü•ÊâæÂ§±Ë¥•"<<endl;
 			}
 			system("pause");
 			system("cls");
 		}
 		else {
-			cout << " ‰»Î—°œÓ”–ŒÛª·" << endl;
+			cout << "ËæìÂÖ•ÈÄâÈ°πÊúâËØØ‰ºö" << endl;
 			system("pause");
 			system("cls");
 		}
@@ -431,15 +461,15 @@ void WorkerManager::sort_emp()
 {
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 		system("pause");
 		system("cls");
 	}
 	else
 	{
-		cout << "«Î—°‘Ò≈≈–Ú∑Ω Ω" << endl;
-		cout << "1.∞¥’’÷∞π§±‡∫≈…˝–Ú≈≈" << endl;
-		cout << "1.∞¥’’÷∞π§±‡∫≈Ωµ–Ú≈≈" << endl;
+		cout << "ËØ∑ÈÄâÊã©ÊéíÂ∫èÊñπÂºè" << endl;
+		cout << "1.ÊåâÁÖßËÅåÂ∑•ÁºñÂè∑ÂçáÂ∫èÊéí" << endl;
+		cout << "2.ÊåâÁÖßËÅåÂ∑•ÁºñÂè∑ÈôçÂ∫èÊéí" << endl;
 		int select = 0;
 		cin >> select;
 		for (int i = 0; i < m_Empnum; i++)
@@ -466,7 +496,7 @@ void WorkerManager::sort_emp()
 				this->m_EmpArray[minormax] = temp;
 			}
 		}
-		cout << "≈≈–Ú≥…π¶" << endl;
+		cout << "ÊéíÂ∫èÊàêÂäü" << endl;
 		this->save();
 		this->showworker();
 		
@@ -476,7 +506,7 @@ void WorkerManager::cleamfell()
 {
 	if (this->m_FileIsEmpty)
 	{
-		cout << "Œƒº˛≤ª¥Ê‘⁄" << endl;
+		cout << "Êñá‰ª∂‰∏çÂ≠òÂú®" << endl;
 		system("pause");
 		system("cls");
 	}
@@ -487,8 +517,8 @@ else
 	
 	
 	{
-		cout << " «∑Ò«Âø’" << endl;
-		cout << "1.»∑∂®  2.∑µªÿ" << endl;
+		cout << "ÊòØÂê¶Ê∏ÖÁ©∫" << endl;
+		cout << "1.Á°ÆÂÆö  2.ËøîÂõû" << endl;
 		int select = 0;
 		cin >> select;
 		if (select == 1)
@@ -509,7 +539,7 @@ else
 				this->m_FileIsEmpty = true;
 
 			}
-			cout << "«Âø’≥…π¶" << endl;
+			cout << "Ê∏ÖÁ©∫ÊàêÂäü" << endl;
 
 		}
 
@@ -519,4 +549,62 @@ else
 	}
 
 
+}
+void WorkerManager::showByDept()
+{
+	system("cls");
+	if (this->m_FileIsEmpty)
+	{
+		cout << "Êñá‰ª∂‰∏∫Á©∫" << endl;
+		system("pause");
+		system("cls");
+		return;
+	}
+
+	int bossCount = 0, managerCount = 0, employeeCount = 0;
+	for (int i = 0; i < this->m_Empnum; i++)
+	{
+		string dept = this->m_EmpArray[i]->getDeptName();
+		if (dept == "ËÄÅÊùø") bossCount++;
+		else if (dept == "ÁªèÁêÜ") managerCount++;
+		else if (dept == "ÂëòÂ∑•") employeeCount++;
+	}
+
+	cout << "========== ÈÉ®Èó®‰∫∫Êï∞ÁªüËÆ° ==========" << endl;
+	cout << "ËÄÅÊùø‰∫∫Êï∞Ôºö" << bossCount << "‰∫∫" << endl;
+	cout << "ÁªèÁêÜ‰∫∫Êï∞Ôºö" << managerCount << "‰∫∫" << endl;
+	cout << "ÂëòÂ∑•‰∫∫Êï∞Ôºö" << employeeCount << "‰∫∫" << endl;
+	cout << "ËÅåÂ∑•ÊÄª‰∫∫Êï∞Ôºö" << this->m_Empnum << "‰∫∫" << endl;
+	cout << "=================================" << endl;
+
+	cout << "ÊòØÂê¶Êü•ÁúãÊüêÈÉ®Èó®ÊâÄÊúâËÅåÂ∑•Ôºü" << endl;
+	cout << "1.ËÄÅÊùø  2.ÁªèÁêÜ  3.ÂëòÂ∑•  0.ËøîÂõû" << endl;
+	int select;
+	cin >> select;
+
+	if (select >= 1 && select <= 3)
+	{
+		string target;
+		if (select == 1) target = "ËÄÅÊùø";
+		else if (select == 2) target = "ÁªèÁêÜ";
+		else target = "ÂëòÂ∑•";
+
+		cout << "======" << target << "ÂàóË°®======" << endl;
+		bool found = false;
+		for (int i = 0; i < this->m_Empnum; i++)
+		{
+			if (this->m_EmpArray[i]->getDeptName() == target)
+			{
+				this->m_EmpArray[i]->showInfo();
+				found = true;
+			}
+		}
+		if (!found)
+		{
+			cout << "ËØ•ÈÉ®Èó®ÊöÇÊó†ËÅåÂ∑•" << endl;
+		}
+	}
+
+	system("pause");
+	system("cls");
 }

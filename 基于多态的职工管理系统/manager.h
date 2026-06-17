@@ -5,10 +5,8 @@ using namespace std;
 class Manager :public Worker
 {
 public:
-	virtual void showInfo() ;//显示个人信息
-	virtual string getDeptName() ;
-	Manager(int id, int did,string name);
-
-
-
+	Manager(int id, int did, string name, int baseSalary, int bonus);
+	virtual void showInfo();
+	virtual string getDeptName();
+	virtual double calculateSalary();
 };

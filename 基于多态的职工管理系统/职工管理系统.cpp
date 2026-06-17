@@ -7,7 +7,8 @@ using namespace std;
 #include"boss.h"
 int main()
 {
-	
+	system("chcp 65001 > nul");//切换控制台为UTF-8编码，正常显示中文
+
 	WorkerManager wm;
 	int choise = 0;
 	
@@ -17,7 +18,7 @@ int main()
 	{
 
 		wm.Show_Menu();;
-		cout << "���������ѡ�" << endl;
+		cout << "请输入你的选项：" << endl;
 		cin >> choise;
 		switch (choise)
 		{
@@ -26,7 +27,7 @@ int main()
 			break;
 		case 1:
 			wm.addworker();
-			wm.save();
+			
 			break;
 		case 2:
 			wm.showworker();
@@ -46,10 +47,15 @@ int main()
 		case 7:
 			wm.cleamfell();
 			break;
+		case 8:
+			wm.showByDept();
+			break;
 			default:
 				system("cls");
 				break;
 		}
+
+
 
 
 
